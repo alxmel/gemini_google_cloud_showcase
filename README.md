@@ -15,7 +15,8 @@ An end-to-end **Machine Learning Engineering, Agentic AI, and Serverless MLOps**
 - [Responsible AI, Limitations & Caveats](#responsible-ai-limitations--caveats)
 - [Repository Structure](#repository-structure)
 - [Getting Started (Local & Cloud Run)](#getting-started-local--cloud-run)
-- [Technical Notes & References](#technical-notes--references)
+- [AI-Assisted Development Workflow & Context Engineering](#ai-assisted-development-workflow--context-engineering)
+- [References & Authoritative Standards](#references--authoritative-standards)
 - [License](#license)
 
 ---
@@ -167,6 +168,7 @@ Aligned with [Model Cards for Model Reporting (Mitchell et al., 2019)](https://a
 .
 ├── main.ipynb                                  # End-to-end Phases 1–2 notebook (EDA, splits, benchmarks, equity, MAUP, model export)
 ├── cloud_network_topology.png                  # GCP serverless & zero-trust OIDC architecture diagram
+├── GEMINI.md                                   # Context-engineering ruleset (Mentor Mode guardrails, stage gates & citations)
 ├── LICENSE                                     # MIT License
 ├── pyproject.toml                              # Root Python >=3.12 project & dependency specification (uv)
 ├── uv.lock                                     # Deterministic lockfile
@@ -312,14 +314,24 @@ gcloud run jobs execute outreach-retrain-job --args="--mode=reset"     --region=
 
 ---
 
-## Technical Notes & References
+## AI-Assisted Development Workflow & Context Engineering
 
-### Companion Architecture & Methodology Notes
+Separate from the deployed Vertex AI Gemini runtime agent (`outreach-agent`), Gemini was not used solely as an autonomous coding assistant during development—I engineered custom persistent instructions in [`GEMINI.md`](GEMINI.md) (loaded as context on every prompt) to operate in a structured **Mentor Mode** throughout ML problem framing, data preparation, modeling, and evaluation, before pairing under explicit direction on cloud deployment and tooling.
+
+Key context-engineering guardrails defined in [`GEMINI.md`](GEMINI.md):
+- **No Autonomous Edits or Execution:** Disabled unprompted code edits and command execution so core ML analysis, feature engineering, and evaluation decisions remained human-authored and verified.
+- **Socratic Review & Stage Gates:** Enforced written rationale artifacts (geographic-unit justification, Supervised Regression framing, metric roles) and understanding checks before advancing across lifecycle phases.
+- **Mandatory Documentation Grounding:** Required confidence levels and official documentation citations (Google ML guides, `scikit-learn` docs, GCP architecture references) for every technical claim.
+
+### Companion Study Guides & Engineering Decision Notes
+To capture conceptual trade-offs and the *"why"* behind key modeling and architectural decisions from each session, three deep-dive reference guides were produced alongside the code:
 - [`phase_1b_study_guide.md`](phase_1b_study_guide.md) — Geographic unit justification, Supervised Regression framing, temporal leakage rules, ascertainment bias, and metric design.
 - [`phase_2_study_guide.md`](phase_2_study_guide.md) — Data aggregation, chronological splitting, `StandardScaler` + `RidgeCV` regularization, benchmark comparisons, equity auditing, and MAUP sensitivity analysis.
 - [`deployment_study_guide.md`](deployment_study_guide.md) — Serverless architecture decisions, Cloud Run Services vs. Jobs, OIDC service-to-service authentication, Secret Manager integration, and MLOps Level 1 Continuous Training.
 
-### Authoritative Standards & Documentation Cited
+---
+
+## References & Authoritative Standards
 - **GitHub Docs — About READMEs:** https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
 - **Model Cards for Model Reporting (Mitchell et al., ACM FAT\* 2019):** https://arxiv.org/abs/1810.03993
 - **Google — Introduction to ML Problem Framing:** https://developers.google.com/machine-learning/problem-framing/framing
