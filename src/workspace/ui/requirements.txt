@@ -1,0 +1,5 @@
+streamlit>=1.68.0
+google-cloud-secret-manager>=2.33.0
+google-auth>=2.63.0
+requests>=2.34.0
+

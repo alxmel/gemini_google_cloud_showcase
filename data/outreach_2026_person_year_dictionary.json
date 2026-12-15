@@ -1,0 +1,16 @@
+{
+  "dataset": "outreach_2026_person_year.csv",
+  "title": "Synthetic 2026 Medicare outreach data for continual model training & 2027 inference",
+  "synthetic": true,
+  "year": 2026,
+  "rows": 59916,
+  "columns": 15,
+  "seed": 2027,
+  "base_dataset": "outreach_person_year.csv",
+  "designed_2026_behaviors": [
+    "All 2025 surviving enrollees carry forward into 2026 (age + 1), joined by new 65-year-old entrants.",
+    "2026 preventable hospital stays reflect 2025 skipped wellness visits, chronic conditions, age, and county fixed effects.",
+    "Simulated 2026 outreach campaign in Top-3 predicted counties (C17, C21, C08) lifts 2026 routine wellness checkups by >10% relative vs. matched comparison areas.",
+    "Recorded diabetes and hypertension diagnoses remain subject to ascertainment bias (new diagnoses require at least one clinical encounter)."
+  ]
+}

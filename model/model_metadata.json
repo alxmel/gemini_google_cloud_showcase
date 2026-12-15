@@ -1,0 +1,24 @@
+{
+  "model_file": "model/outreach_model.joblib",
+  "selected_model": "2. Ridge Regression (L2)",
+  "training_rows": 638,
+  "training_years": "2014-2024",
+  "target_column": "target_stays_per_1000",
+  "feature_columns": [
+    "female_share",
+    "mean_age",
+    "died_this_year",
+    "wellness_visit",
+    "diabetes_on_record",
+    "hypertension_on_record",
+    "office_visits_per_1000",
+    "urgentcare_visits_per_1000",
+    "er_visits_per_1000",
+    "preventable_stays_per_1000",
+    "other_stays_per_1000"
+  ],
+  "validation_mae": 7.115,
+  "test_2024_mae": 7.0082,
+  "test_2024_rmse": 9.2088,
+  "explicit_untested_assumption": "Outreach assumes information can shift shared community stigma around seeing a doctor; this causal assumption cannot be tested from observational/synthetic records alone."
+}

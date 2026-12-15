@@ -1,0 +1,117 @@
+{
+  "dataset": "outreach_person_year.csv",
+  "title": "Synthetic Medicare outreach data: one row per person per year",
+  "synthetic": true,
+  "description": "Synthetic Medicare enrollees aged 65 and over in a fictional state with 58 counties, 2014-2025, built for a learning project about directing community health outreach. All people, places and patterns are generated; nothing describes real people or real places.",
+  "row_grain": "One row per person per year, for everyone enrolled in Medicare on January 1 of that year. People with no visits that year still have a row, with zeros.",
+  "size": {
+    "rows": 720878,
+    "columns": 15,
+    "people": 89675,
+    "years": "2014-2025",
+    "counties": 58,
+    "communities": 250
+  },
+  "built_from": [
+    "data/patients.csv",
+    "data/enrollment.csv",
+    "data/encounters.csv.gz",
+    "data/conditions.csv"
+  ],
+  "build_script": "build_person_year.py",
+  "generator": {
+    "script": "generate_outreach_data.py",
+    "seed": 2026
+  },
+  "designed_patterns": [
+    "Community stigma about seeing a doctor lowers wellness (routine checkup) visits.",
+    "Skipping last year's wellness visit, and having undiagnosed diabetes or hypertension, raise preventable hospital stays the following year.",
+    "People have lasting habits of their own, so behavior carries over from year to year.",
+    "County sizes range from under 100 to over 10,000 enrollees, so small counties have noisy rates.",
+    "Bad flu years raise pneumonia stays everywhere (a shared time trend).",
+    "Each county has a hidden, lasting quirk in its admission rate that no column shows.",
+    "Diagnoses are only recorded after a visit, so people who avoid care are under-diagnosed in the records."
+  ],
+  "definitions": {
+    "enrollees": "The rows for one county and year: people enrolled on January 1 of that year. This is the denominator.",
+    "routine_care": "wellness_visit == 1.",
+    "preventable_stay": "A hospital stay for a diabetes complication, a hypertension-related problem, or pneumonia.",
+    "project_label": "For each county, next year's preventable_stays per 1,000 enrollees.",
+    "rate_per_1000": "1000 * sum of a count column / number of rows, for one county and year. For a 0/1 column, the mean is the share."
+  },
+  "caveats": [
+    "Synthetic data: results show whether a method works, not facts about real places.",
+    "People who turn 65 partway through a year appear from the next January; their first partial year is not included (about 2% of all encounters).",
+    "To predict year Y+1, use only columns from year Y or earlier. Anything from year Y+1 is leakage.",
+    "diabetes_on_record and hypertension_on_record show recorded diagnoses, not true disease. They undercount where people avoid care.",
+    "The ground truth (data/ground_truth_county_year.csv) is for evaluation only and is deliberately not in this file."
+  ],
+  "columns": {
+    "patient_id": {
+      "type": "string",
+      "meaning": "Person ID. Links back to the original files.",
+      "example": "P000001"
+    },
+    "year": {
+      "type": "integer",
+      "meaning": "Calendar year this row describes.",
+      "values": "2014-2025"
+    },
+    "county_id": {
+      "type": "string",
+      "meaning": "Fictional county code. The geographic unit of analysis.",
+      "values": "C01-C58"
+    },
+    "community_id": {
+      "type": "string",
+      "meaning": "Fictional community within the county. A finer geography for checking whether results change with the unit (MAUP).",
+      "example": "C01-01"
+    },
+    "sex": {
+      "type": "string",
+      "meaning": "Sex.",
+      "values": ["F", "M"]
+    },
+    "age": {
+      "type": "integer",
+      "meaning": "Age in whole years on January 1.",
+      "values": "65-111"
+    },
+    "died_this_year": {
+      "type": "integer (0/1)",
+      "meaning": "1 if the person died during the year. They still have a row because they were enrolled on January 1."
+    },
+    "wellness_visit": {
+      "type": "integer (0/1)",
+      "meaning": "1 if the person had a wellness (routine checkup) visit during the year. The routine-care measure."
+    },
+    "office_visits": {
+      "type": "integer (count)",
+      "meaning": "Number of office (ambulatory) visits during the year."
+    },
+    "urgentcare_visits": {
+      "type": "integer (count)",
+      "meaning": "Number of urgent care visits during the year."
+    },
+    "er_visits": {
+      "type": "integer (count)",
+      "meaning": "Number of emergency department visits during the year, including ER visits that led to a preventable hospital stay the same day."
+    },
+    "preventable_stays": {
+      "type": "integer (count)",
+      "meaning": "Number of preventable hospital stays during the year (diabetes complication, hypertension-related, or pneumonia). The basis of the project's label."
+    },
+    "other_stays": {
+      "type": "integer (count)",
+      "meaning": "Number of hospital stays during the year that are not preventable (hip fracture, planned surgery, cancer treatment, other medical)."
+    },
+    "diabetes_on_record": {
+      "type": "integer (0/1)",
+      "meaning": "1 if a diabetes diagnosis was recorded on or before December 31 of that year. Recorded, not true: undercounts where people avoid care."
+    },
+    "hypertension_on_record": {
+      "type": "integer (0/1)",
+      "meaning": "1 if a hypertension diagnosis was recorded on or before December 31 of that year. Recorded, not true: undercounts where people avoid care."
+    }
+  }
+}
